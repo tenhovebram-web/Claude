@@ -1,0 +1,97 @@
+name: Instagram-Autopost @altersvorsorge.klar
+
+# Kostenlos: laeuft auf GitHub Actions (oeffentliches Repo = unbegrenzte Minuten)
+# und postet direkt ueber die offizielle Instagram Graph API.
+on:
+  schedule:
+    # Abends alle 30 Minuten: das Skript postet ab 18:41 Uhr Berlin genau einmal pro Tag.
+    # Mehrere Zeitpunkte, weil GitHub geplante Laeufe manchmal verspaetet oder auslaesst.
+    - cron: "11,41 16-21 * * *"
+    # Morgens Gesundheitscheck (Token, Bilder, Queue), damit Fehler vor dem Abend auffallen.
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal | now (sofort posten, Tageslimit bleibt) | health | check"
+        default: normal
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: instagram-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Modus bestimmen
+        id: mode
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event.schedule }}" = "23 6 * * *" ]; then MODE=health; fi
+          case "$MODE" in
+            now) echo "args=--now" >> "$GITHUB_OUTPUT" ;;
+            health) echo "args=--health" >> "$GITHUB_OUTPUT" ;;
+            check) echo "args=--check" >> "$GITHUB_OUTPUT" ;;
+            *) echo "args=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Posten
+        id: post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          POST_TIME: ${{ vars.POST_TIME }}
+        run: python instagram/post.py ${{ steps.mode.outputs.args }}
+
+      - name: Status in die Queue schreiben
+        if: steps.post.outputs.posted != ''
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "instagram-bot@users.noreply.github.com"
+          git add instagram/queue.json
+          git commit -m "Instagram: Nº ${{ steps.post.outputs.posted }} online"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: Nachschub-Warnung
+        if: steps.post.outputs.posted != '' && steps.post.outputs.open_count < 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="Instagram-Bot: Nachschub nötig"
+          if [ -z "$(gh issue list --state open --search "$T in:title" --json number -q '.[].number')" ]; then
+            gh issue create --title "$T" --body "Nur noch ${{ steps.post.outputs.open_count }} offene Einträge in instagram/queue.json. Die Redaktions-Agents füllen nach; sonst neue Posts eintragen."
+          fi
+
+      - name: Fehler melden (E-Mail über GitHub-Issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="Instagram-Bot: Posten fehlgeschlagen"
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          N=$(gh issue list --state open --search "$T in:title" --json number -q '.[0].number')
+          if [ -z "$N" ]; then
+            gh issue create --title "$T" --body "Der Lauf ist fehlgeschlagen: $RUN — häufigste Ursache: Token abgelaufen oder Secret fehlt (siehe instagram/README.md)."
+          fi
+
+      - name: Fehler-Issue schließen, wenn wieder alles läuft
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for N in $(gh issue list --state open --search "Instagram-Bot: Posten fehlgeschlagen in:title" --json number -q '.[].number'); do
+            gh issue close "$N" --comment "Läuft wieder: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done

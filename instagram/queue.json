@@ -1,0 +1,71 @@
+{
+  "_info": "Posting-Queue fuer @altersvorsorge.klar. Der Bot (.github/workflows/instagram-autopost.yml) postet taeglich ab 18:41 Uhr (Europe/Berlin) den ersten Eintrag mit status \"offen\", hoechstens einen pro Tag. Nur Eintraege mit faktencheck = \"freigegeben\" werden gepostet. status \"gesperrt\" wird uebersprungen. Nach dem Posten traegt der Bot status \"online\", media_id, permalink und posted_at ein.",
+  "posts": [
+    {
+      "nr": "12",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/12_bestandsschutz.jpg"
+      ],
+      "caption": "Du hast zwei Riester-Verträge und willst nur einen auf die neue Förderung umstellen? Das geht nicht: Die Erklärung gegenüber deinem Anbieter ist unwiderruflich und gilt für alle deine Riester-Verträge.\n\nDasselbe gilt, wenn du ab 2027 einen neuen geförderten Vertrag abschließt – auch wenn du dafür Guthaben aus einem alten Vertrag in den neuen überträgst. Dann endet der Bestandsschutz für alle deine bisherigen Verträge endgültig. Bestandsschutz heißt: Für deine bisherigen Verträge gelten die alten Förderregeln (Zulagen, Steuerabzug) bis zum Rentenbeginn weiter.\n\nDarum lohnt es sich, erst alle eigenen Verträge zu kennen. Für deinen Einzelfall: Verbraucherzentrale. Keine Anlageberatung.\n#Riester #Bestandsschutz #Altersvorsorgedepot #Altersvorsorge"
+    },
+    {
+      "nr": "05",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/05_familie.jpg"
+      ],
+      "caption": "Familien profitieren in der neuen Förderung besonders: Pro Kind gibt es für jeden eingezahlten Euro einen Euro Kinderzulage, bis 300 € im Jahr.\n\nBeispiel: 50 € im Monat (600 € im Jahr), zwei Kinder mit Kindergeld → 240 € Grundzulage + 600 € Kinderzulage = 840 € im Jahr. Die Kinderzulage bekommt je Kind nur ein Elternteil. 2027 bei verheirateten, nicht getrennt lebenden Eltern verschiedenen Geschlechts standardmäßig die Mutter (auf gemeinsamen Antrag der Vater). Ab 2028 bekommt sie bei diesen Paaren der Elternteil, der das Kindergeld bezieht, oder auf gemeinsame Erklärung der andere. Bei unverheirateten oder getrennt lebenden Eltern zählt schon 2027, wer das Kindergeld bekommt.\n\nSpeichern für das Elterngespräch. Keine Anlage- oder Steuerberatung.\n#Familie #Kinderzulage #Altersvorsorge #Altersvorsorgedepot"
+    },
+    {
+      "nr": "06",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/06_unter-25.jpg"
+      ],
+      "caption": "Wer zu Beginn des Jahres noch keine 25 ist und förderberechtigt ist – zum Beispiel in Ausbildung oder im Job –, bekommt einmalig 200 € Berufseinsteigerbonus. Voraussetzung: mindestens 120 € Eigenbeitrag im Jahr, also 10 € im Monat.\n\nStudierende sind nicht automatisch förderberechtigt – wohl aber zum Beispiel mit rentenversicherungspflichtigem Job, mit Minijob ohne Befreiung oder als Selbstständige mit Steuererklärung.\n\nTeil das mit jemandem in der Ausbildung. Keine Anlageberatung.\n#Ausbildung #Berufseinstieg #Altersvorsorgedepot #Finanzen"
+    },
+    {
+      "nr": "07",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/07_kuendigen.jpg"
+      ],
+      "caption": "Dein Riester-Vertrag ruht seit Jahren? Bitte nicht einfach kündigen. Wer kündigt und sich das Geld auszahlen lässt, muss in der Regel die erhaltene Förderung zurückzahlen.\n\nEine Übertragung in einen neuen Vertrag ist etwas anderes: Dabei bleibt die Förderung erhalten, der Bestandsschutz endet aber. Der neue Anbieter darf dafür höchstens 150 € Verwaltungspauschale verlangen; weitere Kosten sind möglich.\n\nFür deinen Einzelfall: Verbraucherzentrale. Keine Anlageberatung.\n#Riester #Altersvorsorge #Verbraucherschutz"
+    },
+    {
+      "nr": "08",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/08_selbststaendige.jpg"
+      ],
+      "caption": "Neu ab 2027: Auch Gewerbetreibende und Freiberufler, die nicht rentenversicherungspflichtig sind, können die Zulagen bekommen. Voraussetzung: unter 67 und eine Steuererklärung für das Beitragsjahr.\n\nEbenfalls neu: angestellte Pflichtmitglieder berufsständischer Versorgungswerke – bei ihnen ist statt der Steuererklärung eine Einwilligung gegenüber dem Versorgungswerk nötig. Ein Wechsel aus einem Rürup-Vertrag ist dabei nicht vorgesehen.\n\nKennst du jemanden, der das wissen sollte? Keine Anlage- oder Steuerberatung.\n#Selbstständig #Freiberufler #Altersvorsorge #Altersvorsorgedepot"
+    },
+    {
+      "nr": "09",
+      "type": "IMAGE",
+      "status": "offen",
+      "faktencheck": "freigegeben",
+      "not_before": null,
+      "images": [
+        "https://raw.githubusercontent.com/tenhovebram-web/Claude/ak-media/ak/09_540.jpg"
+      ],
+      "caption": "Regulär bis zu 540 € Grundzulage im Jahr in der neuen Förderung, für Familien zusätzlich bis zu 300 € pro Kind. Und später? Die Auszahlung beginnt frühestens mit 65 – oder früher, wenn du schon vorher eine gesetzliche Altersrente beziehst –, als Auszahlplan bis mindestens 85 oder als lebenslange Rente. Die Auszahlungen sind steuerpflichtig.\n\nGilt für Förderberechtigte ab 120 € Eigenbeitrag im Jahr. Fragen? Ab in die Kommentare. Keine Anlage- oder Steuerberatung.\n#Rente #Altersvorsorgedepot #Ruhestand"
+    }
+  ]
+}
